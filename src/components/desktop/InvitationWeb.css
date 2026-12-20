@@ -1,0 +1,977 @@
+/* ========================================
+   INVITATION WEB - MAIN
+======================================== */
+
+.invitation-web {
+    position: relative;
+
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 4.5vh 5%;
+
+    background-image: var(--invitation-background);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+    font-family: 'Montserrat', sans-serif;
+}
+
+
+/* ========================================
+   DECORATION
+======================================== */
+
+.invitation-web__decoration {
+    position: absolute;
+
+    top: 2%;
+    right: 3.2%;
+
+    width: 70px;
+    height: 70px;
+
+    border-radius: 50%;
+    background: #ffffff;
+
+    z-index: 2;
+}
+
+
+/* ========================================
+   MAIN CONTAINER
+======================================== */
+
+.invitation-web__container {
+    position: relative;
+
+    width: 100%;
+    max-width: 1600px;
+
+    min-height: 88vh;
+
+    padding: 3.5% 4% 2%;
+
+    display: flex;
+    flex-direction: column;
+
+    background: rgba(255, 255, 255, 0.48);
+
+    border-radius: 42px;
+
+    z-index: 1;
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
+
+.invitation-web__header {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+
+    gap: 5%;
+}
+
+
+/* ========================================
+   LOGO
+======================================== */
+
+.invitation-web__logo {
+    position: relative;
+
+    flex: 0 0 25%;
+
+    aspect-ratio: 1 / 1;
+
+    max-width: 300px;
+
+    border-radius: 50%;
+
+    border: 12px solid #50a5ed;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+
+/* Image inside logo */
+
+.invitation-web__logo-image {
+    position: absolute;
+
+    inset: 0;
+
+    background-image: var(--invitation-logo);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border-radius: 50%;
+}
+
+
+/* Year */
+
+.invitation-web__year {
+    position: relative;
+    z-index: 2;
+
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+
+    font-size: clamp(40px, 4.5vw, 72px);
+
+    letter-spacing: 0.02em;
+
+    color: #35aef0;
+
+    line-height: 1;
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   TITLE
+======================================== */
+
+.invitation-web__title {
+    flex: 1;
+
+    margin: 0;
+    padding: 0.12em 0.05em 0.18em;
+
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+
+    font-size: clamp(65px, 8.5vw, 140px);
+
+    line-height: 1.2;
+
+    color: #29170f;
+
+    text-align: center;
+
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   INVITATION CONTENT
+======================================== */
+
+.invitation-web__content {
+    width: 100%;
+
+    margin-top: 3.5%;
+    margin-bottom: 2.5%;
+
+    color: #46515f;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(15px, 1.45vw, 23px);
+
+    font-weight: 400;
+    line-height: 1.7;
+
+    /* Căn đều hai bên */
+    text-align: justify;
+    text-justify: inter-word;
+
+    /* Không kéo giãn dòng cuối */
+    text-align-last: left;
+}
+
+.invitation-web__content p {
+    margin: 0 0 0.35em;
+}
+
+
+/* ========================================
+   EVENT INFORMATION
+======================================== */
+
+.invitation-web__information {
+    width: 100%;
+
+    margin-top: auto;
+    padding-top: 2.5%;
+
+    border-top: 3px solid #292929;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    column-gap: 3%;
+}
+
+
+.invitation-web__info-item {
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+}
+
+
+.invitation-web__info-label {
+    font-family: 'Montserrat', sans-serif;
+
+    font-size: clamp(13px, 1.25vw, 21px);
+
+    font-weight: 800;
+
+    letter-spacing: 0.12em;
+
+    color: #2785c4;
+}
+
+
+.invitation-web__info-value {
+    font-family: 'Montserrat', sans-serif;
+
+    font-size: clamp(18px, 2vw, 30px);
+
+    font-weight: 800;
+
+    color: #29170f;
+}
+
+
+/* ========================================
+   LAPTOP RESPONSIVE
+======================================== */
+
+@media (max-width: 1200px) {
+
+    .invitation-web__container {
+        padding: 4% 3% 2.5%;
+        border-radius: 32px;
+    }
+
+    .invitation-web__logo {
+        border-width: 9px;
+    }
+
+    .invitation-web__header {
+        gap: 3%;
+    }
+
+    .invitation-web__title {
+        font-size: clamp(55px, 7.5vw, 95px);
+    }
+
+    .invitation-web__content {
+        font-size: clamp(14px, 1.5vw, 19px);
+    }
+
+    .invitation-web__information {
+        padding-top: 2%;
+    }
+
+    .invitation-web__info-item {
+        gap: 12px;
+    }
+}
+
+
+/* ========================================
+   SHORT LAPTOP SCREEN
+======================================== */
+
+@media (max-height: 800px) and (min-width: 769px) {
+
+    .invitation-web {
+        padding-top: 3vh;
+        padding-bottom: 3vh;
+    }
+
+    .invitation-web__container {
+        min-height: 92vh;
+        padding-top: 2.5%;
+    }
+
+    .invitation-web__logo {
+        max-width: 290px;
+    }
+
+    .invitation-web__content {
+        margin-top: 2%;
+        line-height: 1.5;
+    }
+
+    .invitation-web__information {
+        padding-top: 1.8%;
+    }
+}
+.invitation-web__logo {
+    cursor: pointer;
+    padding: 0;
+    font: inherit;
+    appearance: none;
+
+    transition: transform 0.3s ease;
+}
+
+.invitation-web__logo:hover {
+    transform: scale(1.05);
+}
+
+.invitation-web__logo:active {
+    transform: scale(0.97);
+}
+
+
+/* ========================================
+   MUSIC CONTROL
+======================================== */
+
+.invitation-web__music {
+    position: fixed;
+    top: 35px;
+    right: 90px;
+    z-index: 9999;
+}
+
+/* Music button */
+
+.invitation-web__music-button {
+    width: 60px;
+    height: 60px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #ffffff;
+    color: #009dff;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+
+    transition: 0.25s ease;
+    text-align: center;
+}
+
+.invitation-web__music-button:hover {
+    transform: scale(1.08);
+    background: #eaf7ff;
+}
+
+.invitation-web__music-button:active {
+    transform: scale(0.95);
+}
+
+/* Music panel */
+
+.invitation-web__music-panel {
+    position: absolute;
+
+    top: 70px;
+    right: 0;
+
+    width: 290px;
+
+    padding: 22px;
+
+    background: rgba(255, 255, 255, 0.94);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 18px;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.invitation-web__music-panel[hidden] {
+    display: none;
+}
+
+.invitation-web__music-panel h3 {
+    margin: 0 0 20px;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+
+    letter-spacing: 0.06em;
+
+    color: #2785c4;
+}
+
+/* Individual audio */
+
+.music-control {
+    margin-bottom: 20px;
+}
+
+.music-control:last-child {
+    margin-bottom: 0;
+}
+
+.music-control__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 12px;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+
+    color: #29170f;
+}
+
+.music-control__header button {
+    border: none;
+
+    padding: 5px 12px;
+
+    border-radius: 20px;
+
+    background: #e8f5ff;
+    color: #2785c4;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.music-control__header button[aria-pressed="false"] {
+    background: #eeeeee;
+    color: #777777;
+}
+
+/* Volume slider */
+
+.music-control input[type="range"] {
+    width: 100%;
+    height: 5px;
+
+    accent-color: #35aef0;
+
+    cursor: pointer;
+}
+
+.music-control__value {
+    display: flex;
+    justify-content: space-between;
+
+    margin-top: 5px;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+
+    color: #687582;
+}
+
+.music-control__value strong {
+    color: #2785c4;
+}
+
+/* ========================================
+   AUDIO WARNING MODAL
+======================================== */
+
+.audio-warning {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.audio-warning__box {
+    width: 100%;
+    max-width: 430px;
+
+    padding: 35px 30px;
+
+    text-align: center;
+
+    background: #ffffff;
+    border-radius: 22px;
+
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+
+    animation: warningAppear 0.3s ease;
+}
+
+.audio-warning__icon {
+    font-size: 42px;
+    color: #009dff;
+    margin-bottom: 12px;
+}
+
+.audio-warning__box h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    color: #2785c4;
+    margin-bottom: 18px;
+}
+
+.audio-warning__box p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 12px;
+}
+
+.audio-warning__actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.audio-warning__actions button {
+    padding: 12px 22px;
+
+    border: none;
+    border-radius: 30px;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.audio-warning__actions button:first-child {
+    background: #eeeeee;
+    color: #555;
+}
+
+.audio-warning__actions button:last-child {
+    background: #009dff;
+    color: #ffffff;
+}
+
+.audio-warning__actions button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+@keyframes warningAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ========================================
+   RSVP BUTTON - UNDER MAIN TITLE
+======================================== */
+
+.invitation-web__rsvp-link {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    margin-top: 20px;
+    padding: 12px 25px;
+
+    border: 2px solid #328fc9 !important;
+    border-radius: 30px !important;
+
+    background: rgba(255, 255, 255, 0.8) !important;
+    color: #2787bd !important;
+
+    font-family: 'Montserrat', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.invitation-web__rsvp-link:hover {
+    background: #328fc9 !important;
+    color: white !important;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(50, 143, 201, 0.25);
+}
+
+.invitation-web__rsvp-icon {
+    font-size: 17px;
+}
+
+
+/* ========================================
+   RSVP MODAL
+======================================== */
+
+.invitation-web__rsvp-modal {
+    position: fixed;
+    inset: 0;
+
+    width: min(520px, calc(100% - 36px));
+    max-width: 520px;
+    max-height: 85vh;
+    overflow-y: auto;
+
+    margin: auto;
+    padding: 42px 45px 38px;
+
+    box-sizing: border-box;
+
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 22px;
+
+    background: rgba(240, 248, 255, 0.97);
+    color: #43586a;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.invitation-web__rsvp-modal::backdrop {
+    background: rgba(15, 30, 45, 0.65);
+    backdrop-filter: blur(6px);
+}
+
+.invitation-web__rsvp-modal[open] {
+    animation: rsvp-modal-show 0.25s ease;
+}
+
+@keyframes rsvp-modal-show {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* ========================================
+   CLOSE BUTTON
+======================================== */
+
+.invitation-web__rsvp-close {
+    position: absolute;
+    top: 13px;
+    right: 19px;
+
+    width: 35px;
+    height: 35px;
+
+    border: none !important;
+    background: transparent !important;
+
+    color: #607789 !important;
+    font-size: 30px !important;
+    font-weight: 400;
+
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.invitation-web__rsvp-close:hover {
+    color: #2787bd !important;
+}
+
+
+/* ========================================
+   MODAL TITLE
+======================================== */
+
+.invitation-web__rsvp-title {
+    margin: 0 0 10px;
+
+    color: #2787bd;
+    text-align: center;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.invitation-web__rsvp-description {
+    margin: 0 0 30px;
+
+    color: #647789;
+    text-align: center;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+}
+
+
+/* ========================================
+   FORM LAYOUT
+======================================== */
+
+.invitation-web__rsvp-form {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+
+    width: 100%;
+    margin: 0;
+}
+
+.invitation-web__rsvp-form .rsvp-field {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch;
+    gap: 10px;
+
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+
+    border: none !important;
+}
+
+.invitation-web__rsvp-form .rsvp-field > label,
+.invitation-web__rsvp-form .rsvp-field > legend {
+    display: block;
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    color: #287fae;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* ========================================
+   TEXT INPUT & TEXTAREA
+======================================== */
+
+.invitation-web__rsvp-form input[type="text"],
+.invitation-web__rsvp-form textarea {
+    display: block;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 13px 15px;
+
+    border: 1px solid #bfd8e8 !important;
+    border-radius: 9px !important;
+
+    background: rgba(255, 255, 255, 0.9) !important;
+    color: #43586a !important;
+
+    font-family: 'Montserrat', sans-serif !important;
+    font-size: 14px !important;
+
+    outline: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.invitation-web__rsvp-form input[type="text"] {
+    height: 45px;
+}
+
+.invitation-web__rsvp-form textarea {
+    min-height: 105px;
+    resize: vertical;
+}
+
+.invitation-web__rsvp-form input[type="text"]:focus,
+.invitation-web__rsvp-form textarea:focus {
+    border-color: #328fc9 !important;
+    box-shadow: 0 0 0 3px rgba(50, 143, 201, 0.12);
+}
+
+.invitation-web__rsvp-form input::placeholder,
+.invitation-web__rsvp-form textarea::placeholder {
+    color: #a1b0bc;
+}
+
+
+/* ========================================
+   RADIO OPTIONS
+======================================== */
+
+.invitation-web__rsvp-form .rsvp-options {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+
+    width: 100%;
+}
+
+.invitation-web__rsvp-form .rsvp-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 12px 15px;
+
+    border: 1px solid #d2e3ee;
+    border-radius: 9px;
+
+    background: rgba(255, 255, 255, 0.65);
+
+    color: #52697a;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.invitation-web__rsvp-form .rsvp-option:hover {
+    border-color: #328fc9;
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.invitation-web__rsvp-form .rsvp-option input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.invitation-web__rsvp-form .rsvp-option__circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+
+    border: 2px solid #8ebbd7;
+    border-radius: 50%;
+}
+
+.invitation-web__rsvp-form
+.rsvp-option input:checked + .rsvp-option__circle {
+    border-color: #328fc9;
+}
+
+.invitation-web__rsvp-form
+.rsvp-option input:checked + .rsvp-option__circle::after {
+    content: "";
+
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+    background: #328fc9;
+}
+
+.invitation-web__rsvp-form
+.rsvp-option:has(input:checked) {
+    border-color: #328fc9;
+    background: rgba(50, 143, 201, 0.08);
+}
+
+
+/* ========================================
+   SUBMIT BUTTON
+======================================== */
+
+.invitation-web__rsvp-submit {
+    display: block;
+    width: 100%;
+
+    margin-top: 5px;
+    padding: 14px 20px;
+
+    border: none !important;
+    border-radius: 30px !important;
+
+    background: #328fc9 !important;
+    color: #ffffff !important;
+
+    font-family: 'Montserrat', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.invitation-web__rsvp-submit:hover {
+    background: #2478ae !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(50, 143, 201, 0.2);
+}
+
+.invitation-web__rsvp-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 600px) {
+    .invitation-web__rsvp-modal {
+        padding: 38px 22px 25px;
+        max-height: 90vh;
+    }
+
+    .invitation-web__rsvp-title {
+        font-size: 21px;
+    }
+
+    .invitation-web__rsvp-form .rsvp-option {
+        font-size: 12px;
+    }
+}

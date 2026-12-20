@@ -1,0 +1,357 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+
+.cover-web {
+    --cover-blue: #35b5f4;
+    --cover-dark: #382c26;
+    --cover-gold: #efa83d;
+
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+
+    min-height: 600px;
+
+    overflow: hidden;
+
+    font-family: 'Montserrat', sans-serif;
+    background: #b7dcf8;
+}
+
+.cover-web__background {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-image: var(--cover-bg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.cover-web__grid {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 0;
+    pointer-events: none;
+}
+
+.cover-web__header {
+    position: absolute;
+    inset: 0 0 auto 0;
+
+    height: 10%;
+    z-index: 3;
+
+    pointer-events: none;
+}
+
+.cover-web__header-title {
+    position: absolute;
+    left: 9.9%;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+
+    font-size: clamp(17px, 2.3vw, 36px);
+    letter-spacing: 0.17em;
+
+    color: #38261f;
+    white-space: nowrap;
+}
+
+.cover-web__corner {
+    position: absolute;
+
+    width: 2.6%;
+    height: 3.8%;
+
+    z-index: 4;
+    pointer-events: none;
+}
+
+.cover-web__corner::before,
+.cover-web__corner::after {
+    content: '';
+    position: absolute;
+    background: var(--cover-gold);
+}
+
+.cover-web__corner::before {
+    width: 100%;
+    height: 5px;
+}
+
+.cover-web__corner::after {
+    width: 5px;
+    height: 100%;
+}
+
+.cover-web__corner--tl {
+    top: 3.8%;
+    left: 2.7%;
+}
+
+.cover-web__corner--tr {
+    top: 3.8%;
+    right: 2.7%;
+    transform: rotate(90deg);
+}
+
+.cover-web__corner--bl {
+    bottom: 3.8%;
+    left: 2.7%;
+    transform: rotate(-90deg);
+}
+
+.cover-web__corner--br {
+    bottom: 3.8%;
+    right: 2.7%;
+    transform: rotate(180deg);
+}
+
+.cover-web__main {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    height: 100%;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 1440px) and (min-width: 769px) {
+    .cover-web__year-circle {
+        width: 42vw;
+        max-width: 1000px;
+    }
+}
+
+@media (max-height: 750px) and (min-width: 769px) {
+    .cover-web__year-circle {
+        width: min(39vw, 500px);
+    }
+}
+
+@media (max-width: 900px) and (min-width: 769px) {
+    .cover-web__year-circle {
+        width: 38vw;
+    }
+
+    .cover-web__heading {
+        font-size: clamp(65px, 9vw, 100px);
+    }
+}
+
+.cover-web__left {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    transform: translateX(55px);
+}
+
+.cover-web__year-circle {
+    position: relative;
+
+    width: min(42vw, 720px);
+    aspect-ratio: 1 / 1;
+
+    border-radius: 50%;
+    background: #50a5ed;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cover-web__year-circle::before {
+    content: '';
+
+    position: absolute;
+    inset: 5.5%;
+
+    border-radius: 50%;
+    background: #f4f3eb;
+}
+
+.cover-web__year-inner {
+    position: relative;
+
+    width: 83%;
+    height: 83%;
+
+    border-radius: 50%;
+    overflow: hidden;
+
+    background: #a9d0f3;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cover-web__year-inner::before {
+    content: '';
+
+    position: absolute;
+
+    inset: 8%;
+
+    background-image: var(--cover-logo-bg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    clip-path: none;
+
+    z-index: 1;
+}
+
+.cover-web__year {
+    position: relative;
+    z-index: 3;
+
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+
+    font-size: clamp(60px, 7vw, 120px);
+    letter-spacing: 0.08em;
+
+    color: #35aef0;
+
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.cover-web__right {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+
+    padding: 4% 3% 0;
+    transform: translateX(-40px);
+}
+
+.cover-web__heading span {
+    display: block;
+    white-space: nowrap;
+    overflow: visible;
+}
+
+.cover-web__heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin: 0;
+    padding: 0.16em 0.08em 0.20em;
+
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+
+    font-size: clamp(90px, 10.5vw, 170px);
+    line-height: 1.18;
+
+    letter-spacing: 0.015em;
+    text-align: center;
+
+    overflow: visible;
+
+    background: linear-gradient(
+        180deg,
+        #858585 0%,
+        #777777 48%,
+        #a2a2a2 100%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.cover-web__open-button {
+    width: 76%;
+    max-width: 470px;
+
+    min-height: clamp(75px, 8vw, 125px);
+
+    margin-top: 8%;
+
+    border: none;
+    border-radius: 100px;
+
+    background: #35b5f4;
+    color: #ffffff;
+
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+
+    font-size: clamp(23px, 3.5vw, 52px);
+    letter-spacing: 0.12em;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.cover-web__open-button:hover {
+    background: #1da5e9;
+    transform: translateY(-4px);
+
+    box-shadow: 0 10px 25px rgba(35, 151, 221, 0.25);
+}
+
+.cover-web__open-button:active {
+    transform: scale(0.97);
+}
+
+@media (max-width: 1100px) and (min-width: 769px) {
+    .cover-web__year-circle {
+        width: 39vw;
+    }
+
+    .cover-web__heading {
+        font-size: clamp(75px, 10vw, 115px);
+    }
+
+    .cover-web__open-button {
+        min-height: 70px;
+        font-size: 27px;
+    }
+
+    .cover-web__header-title {
+        font-size: 19px;
+    }
+}
+
+@media (max-height: 750px) and (min-width: 1101px) {
+    .cover-web__year-circle {
+        width: min(39vw, 550px);
+    }
+
+    .cover-web__heading {
+        font-size: clamp(100px, 10vw, 155px);
+    }
+
+    .cover-web__open-button {
+        min-height: 75px;
+        margin-top: 7%;
+    }
+}
