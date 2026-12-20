@@ -2,7 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800;900&display=swap');
 
 /* ========================================
-   MOBILE COVER
+   MOBILE COVER - BASE
 ======================================== */
 
 .cover-mobile {
@@ -14,12 +14,11 @@
     isolation: isolate;
 
     width: 100%;
-    max-width: none;
-
     height: 100vh;
     height: 100svh;
 
-    min-height: 650px;
+    min-height: 0;
+    max-height: 100svh;
 
     margin: 0;
     padding: 0;
@@ -70,7 +69,7 @@
     left: 0;
 
     width: 100%;
-    height: 8.5%;
+    height: 9%;
 
     z-index: 3;
 
@@ -85,12 +84,11 @@
     font-family: 'Montserrat', sans-serif;
     font-weight: 800;
 
-    font-size: clamp(18px, 5vw, 24px);
-    letter-spacing: 0.12em;
+    font-size: clamp(12px, min(5vw, 2.5svh), 24px);
+    letter-spacing: clamp(0.06em, 0.8vw, 0.12em);
 
     color: #38261f;
     white-space: nowrap;
-
     text-align: center;
 }
 
@@ -155,15 +153,18 @@
 
 .cover-mobile__main {
     position: absolute;
-    inset: 8.5% 0 5%;
+
+    top: 9%;
+    left: 0;
+    right: 0;
+    bottom: 5%;
 
     z-index: 1;
 
-    display: grid;
-    grid-template-rows: 51% 49%;
-
     width: 100%;
-    height: 86.5%;
+
+    display: grid;
+    grid-template-rows: 48% 52%;
 }
 
 /* ========================================
@@ -171,6 +172,9 @@
 ======================================== */
 
 .cover-mobile__logo-area {
+    width: 100%;
+    height: 100%;
+
     display: flex;
     align-items: center;
     justify-content: center;
@@ -182,8 +186,12 @@
 .cover-mobile__year-circle {
     position: relative;
 
-    width: min(75vw, 50vh, 420px);
+    width: min(75vw, 50svh, 400px);
+    max-width: 100%;
+
     aspect-ratio: 1 / 1;
+
+    flex-shrink: 0;
 
     border-radius: 50%;
     background: #50a5ed;
@@ -191,7 +199,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    transform: translate(0, -25px);
+
+    transform: translateY(-15px);
 }
 
 .cover-mobile__year-circle::before {
@@ -241,7 +250,7 @@
     font-family: 'Montserrat', sans-serif;
     font-weight: 900;
 
-    font-size: clamp(38px, 11vw, 65px);
+    font-size: clamp(35px, min(11vw, 5.5svh), 68px);
     letter-spacing: 0.06em;
 
     color: #35aef0;
@@ -251,10 +260,13 @@
 }
 
 /* ========================================
-   HEADING AND BUTTON
+   HEADING AND BUTTON AREA
 ======================================== */
 
 .cover-mobile__content {
+    width: 100%;
+    height: 100%;
+
     display: flex;
     flex-direction: column;
 
@@ -262,9 +274,14 @@
     justify-content: center;
 
     min-width: 0;
+    min-height: 0;
 
-    padding: 0 5% 3%;
+    padding: 0 4% 2%;
 }
+
+/* ========================================
+   HEADING
+======================================== */
 
 .cover-mobile__heading {
     display: flex;
@@ -277,7 +294,7 @@
     font-family: 'Anton', sans-serif;
     font-weight: 400;
 
-    font-size: clamp(75px, 21vw, 120px);
+    font-size: clamp(55px, min(25vw, 10svh), 150px);
     line-height: 1.3;
 
     letter-spacing: 0.015em;
@@ -293,7 +310,10 @@
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    transform: translate(0, -30px);
+
+    transform: translateY(-30px);
+
+    flex-shrink: 0;
 }
 
 .cover-mobile__heading span {
@@ -306,12 +326,11 @@
 ======================================== */
 
 .cover-mobile__open-button {
-    width: 72%;
-    max-width: 330px;
+    width: min(78vw, 250px);
 
-    min-height: clamp(65px, 12vw, 90px);
+    min-height: clamp(48px, 8svh, 82px);
 
-    margin-top: 5%;
+    margin-top: clamp(10px, 2.5svh, 24px);
 
     border: none;
     border-radius: 100px;
@@ -322,70 +341,65 @@
     font-family: 'Montserrat', sans-serif;
     font-weight: 800;
 
-    font-size: clamp(20px, 5.5vw, 29px);
+    font-size: clamp(17px, min(5.5vw, 3.5svh), 30px);
     letter-spacing: 0.12em;
 
     cursor: pointer;
-
     transition: 0.25s ease;
-    transform: translate(0, -40px);
+
+    transform: translateY(-40px);
+
+    flex-shrink: 0;
 }
 
 .cover-mobile__open-button:active {
-    transform: scale(0.97);
+    transform: translateY(-40px) scale(0.97);
 }
 
 /* ========================================
-   SMALL MOBILE
+   SHORT SCREEN
 ======================================== */
 
-@media (max-width: 380px) {
-
-    .cover-mobile__header-title {
-        font-size: 12px;
-        letter-spacing: 0.09em;
-    }
-
-    .cover-mobile__year-circle {
-        width: 55vw;
-    }
-
-    .cover-mobile__heading {
-        font-size: 17vw;
-    }
-
-    .cover-mobile__open-button {
-        width: 76%;
-        min-height: 60px;
-    }
-}
-
-/* ========================================
-   SHORT MOBILE SCREEN
-======================================== */
-
-@media (max-height: 700px) {
-
-    .cover-mobile {
-        min-height: 0;
-    }
+@media (max-height: 720px) {
 
     .cover-mobile__main {
-        grid-template-rows: 52% 48%;
+        grid-template-rows: 45% 55%;
     }
 
     .cover-mobile__year-circle {
-        width: min(52vw, 34vh, 300px);
+        width: min(56vw, 30svh, 300px);
     }
 
     .cover-mobile__heading {
-        font-size: clamp(70px, 19vw, 115px);
+        font-size: clamp(43px, min(19vw, 7.5svh), 90px);
+        line-height: 1.2;
     }
 
     .cover-mobile__open-button {
-        width: 78%;
-        max-width: 360px;
-        min-height: clamp(70px, 14vw, 95px);
-        margin-top: 3%;
+        margin-top: 1.5svh;
+    }
+}
+
+/* ========================================
+   VERY NARROW SCREEN
+======================================== */
+
+@media (max-width: 350px) {
+
+    .cover-mobile__header-title {
+        font-size: clamp(11px, 4vw, 14px);
+        letter-spacing: 0.06em;
+    }
+
+    .cover-mobile__year-circle {
+        width: min(70vw, 30svh, 270px);
+    }
+
+    .cover-mobile__heading {
+        font-size: clamp(40px, min(18vw, 7svh), 65px);
+    }
+
+    .cover-mobile__open-button {
+        width: 82%;
     }
 }
