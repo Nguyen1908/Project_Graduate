@@ -1,21 +1,46 @@
-
 // import { renderDesktopCover } from './components/desktop/CoverWeb.js';
 // import { renderDesktopInvitation } from './components/desktop/InvitationWeb.js';
 
 // import { renderMobileCover } from './components/mobile/CoverMobile.js';
 // import { renderMobileInvitation } from './components/mobile/InvitationMobile.js';
 
+// import { recipients } from './config/recipients.js';
+
 // const app = document.getElementById('app');
 
-// // Trang hiện tại
+// const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwB3GaTZD89PfuAt4wdF6WM3ld4XRaeqAIim0jUnI93O1lwWxttpjSc9hqxOzCUDgo8AA/exec';
+
 // let currentPage = 'cover';
 
-// // Kiểm tra thiết bị
+// // ========================================
+// // AUDIO STATE
+// // ========================================
+
+// let backgroundAudio = null;
+// let voiceAudio = null;
+
+// const audioEnabled = {
+//     background: true,
+//     voice: true
+// };
+
+// const audioVolume = {
+//     background: 0.8,
+//     voice: 1
+// };
+
+// // ========================================
+// // DEVICE DETECTION
+// // ========================================
+
 // function isMobile() {
 //     return window.matchMedia('(max-width: 768px)').matches;
 // }
 
-// // Render giao diện
+// // ========================================
+// // RENDER
+// // ========================================
+
 // function render() {
 //     const mobile = isMobile();
 
@@ -30,33 +55,21 @@
 //     }
 // }
 
-// // Điều hướng giữa các trang
-// app.addEventListener('click', (event) => {
-//     const button = event.target.closest('[data-page]');
-
-//     if (!button) return;
-
-//     currentPage = button.dataset.page;
-
-//     render();
-// });
-
-// // Theo dõi khi thay đổi kích thước màn hình
-// window.addEventListener('resize', render);
-
-// // Khởi tạo ứng dụng
 // render();
 
 
 
 
 
-import { renderDesktopCover } from './components/desktop/CoverWeb.js';
-import { renderDesktopInvitation } from './components/desktop/InvitationWeb.js';
+
+
+import { renderMobileCover } from './components/mobile/CoverMobile.js';
+import { renderMobileInvitation } from './components/mobile/InvitationMobile.js';
 
 import { recipients } from './config/recipients.js';
 
 const app = document.getElementById('app');
+
 const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwB3GaTZD89PfuAt4wdF6WM3ld4XRaeqAIim0jUnI93O1lwWxttpjSc9hqxOzCUDgo8AA/exec';
 
 let currentPage = 'cover';
@@ -73,24 +86,31 @@ const audioEnabled = {
     voice: true
 };
 
-// Âm lượng mặc định
 const audioVolume = {
     background: 0.8,
     voice: 1
 };
 
-
 // ========================================
-// RENDER
+// RENDER MOBILE
 // ========================================
 
 function render() {
     if (currentPage === 'cover') {
-        app.innerHTML = renderDesktopCover();
+        app.innerHTML = renderMobileCover();
     } else {
-        app.innerHTML = renderDesktopInvitation();
+        app.innerHTML = renderMobileInvitation();
     }
 }
+
+render();
+
+
+
+
+
+
+
 
 
 // ========================================

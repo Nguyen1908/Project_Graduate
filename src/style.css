@@ -20,3 +20,20 @@ body {
     overflow-x: hidden;
 }
 
+html,
+body,
+#app {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+#app {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}

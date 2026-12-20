@@ -1,0 +1,391 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+
+/* ========================================
+   MOBILE COVER
+======================================== */
+
+.cover-mobile {
+    --cover-mobile-blue: #35b5f4;
+    --cover-mobile-dark: #382c26;
+    --cover-mobile-gold: #efa83d;
+
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    max-width: none;
+
+    height: 100vh;
+    height: 100svh;
+
+    min-height: 650px;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+
+    font-family: 'Montserrat', sans-serif;
+    background: #b7dcf8;
+}
+
+/* ========================================
+   BACKGROUND
+======================================== */
+
+.cover-mobile__background {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-image: var(--cover-mobile-bg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* ========================================
+   GRID
+======================================== */
+
+.cover-mobile__grid {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.cover-mobile__header {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 8.5%;
+
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    pointer-events: none;
+}
+
+.cover-mobile__header-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+
+    font-size: clamp(18px, 5vw, 24px);
+    letter-spacing: 0.12em;
+
+    color: #38261f;
+    white-space: nowrap;
+
+    text-align: center;
+}
+
+/* ========================================
+   CORNER DECORATIONS
+======================================== */
+
+.cover-mobile__corner {
+    position: absolute;
+
+    width: 7%;
+    height: 2.8%;
+
+    z-index: 4;
+    pointer-events: none;
+}
+
+.cover-mobile__corner::before,
+.cover-mobile__corner::after {
+    content: '';
+    position: absolute;
+
+    background: var(--cover-mobile-gold);
+}
+
+.cover-mobile__corner::before {
+    width: 100%;
+    height: 4px;
+}
+
+.cover-mobile__corner::after {
+    width: 4px;
+    height: 100%;
+}
+
+.cover-mobile__corner--tl {
+    top: 2.6%;
+    left: 3.8%;
+}
+
+.cover-mobile__corner--tr {
+    top: 2.6%;
+    right: 3.8%;
+    transform: rotate(90deg);
+}
+
+.cover-mobile__corner--bl {
+    bottom: 2.6%;
+    left: 3.8%;
+    transform: rotate(-90deg);
+}
+
+.cover-mobile__corner--br {
+    bottom: 2.6%;
+    right: 3.8%;
+    transform: rotate(180deg);
+}
+
+/* ========================================
+   MAIN LAYOUT
+======================================== */
+
+.cover-mobile__main {
+    position: absolute;
+    inset: 8.5% 0 5%;
+
+    z-index: 1;
+
+    display: grid;
+    grid-template-rows: 51% 49%;
+
+    width: 100%;
+    height: 86.5%;
+}
+
+/* ========================================
+   LOGO
+======================================== */
+
+.cover-mobile__logo-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 0;
+}
+
+.cover-mobile__year-circle {
+    position: relative;
+
+    width: min(75vw, 50vh, 420px);
+    aspect-ratio: 1 / 1;
+
+    border-radius: 50%;
+    background: #50a5ed;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(0, -25px);
+}
+
+.cover-mobile__year-circle::before {
+    content: '';
+
+    position: absolute;
+    inset: 5.5%;
+
+    border-radius: 50%;
+    background: #f4f3eb;
+}
+
+.cover-mobile__year-inner {
+    position: relative;
+
+    width: 83%;
+    height: 83%;
+
+    border-radius: 50%;
+    overflow: hidden;
+
+    background: #a9d0f3;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cover-mobile__year-inner::before {
+    content: '';
+
+    position: absolute;
+    inset: 8%;
+
+    background-image: var(--cover-mobile-logo-bg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    z-index: 1;
+}
+
+.cover-mobile__year {
+    position: relative;
+    z-index: 3;
+
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+
+    font-size: clamp(38px, 11vw, 65px);
+    letter-spacing: 0.06em;
+
+    color: #35aef0;
+
+    line-height: 1;
+    white-space: nowrap;
+}
+
+/* ========================================
+   HEADING AND BUTTON
+======================================== */
+
+.cover-mobile__content {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+
+    padding: 0 5% 3%;
+}
+
+.cover-mobile__heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin: 0;
+    padding: 0.25em 0.08em 0.30em;
+
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+
+    font-size: clamp(75px, 21vw, 120px);
+    line-height: 1.3;
+
+    letter-spacing: 0.015em;
+    text-align: center;
+
+    background: linear-gradient(
+        180deg,
+        #858585 0%,
+        #777777 48%,
+        #a2a2a2 100%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transform: translate(0, -30px);
+}
+
+.cover-mobile__heading span {
+    display: block;
+    white-space: nowrap;
+}
+
+/* ========================================
+   OPEN BUTTON
+======================================== */
+
+.cover-mobile__open-button {
+    width: 72%;
+    max-width: 330px;
+
+    min-height: clamp(65px, 12vw, 90px);
+
+    margin-top: 5%;
+
+    border: none;
+    border-radius: 100px;
+
+    background: #35b5f4;
+    color: #ffffff;
+
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+
+    font-size: clamp(20px, 5.5vw, 29px);
+    letter-spacing: 0.12em;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+    transform: translate(0, -40px);
+}
+
+.cover-mobile__open-button:active {
+    transform: scale(0.97);
+}
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 380px) {
+
+    .cover-mobile__header-title {
+        font-size: 12px;
+        letter-spacing: 0.09em;
+    }
+
+    .cover-mobile__year-circle {
+        width: 55vw;
+    }
+
+    .cover-mobile__heading {
+        font-size: 17vw;
+    }
+
+    .cover-mobile__open-button {
+        width: 76%;
+        min-height: 60px;
+    }
+}
+
+/* ========================================
+   SHORT MOBILE SCREEN
+======================================== */
+
+@media (max-height: 700px) {
+
+    .cover-mobile {
+        min-height: 0;
+    }
+
+    .cover-mobile__main {
+        grid-template-rows: 52% 48%;
+    }
+
+    .cover-mobile__year-circle {
+        width: min(52vw, 34vh, 300px);
+    }
+
+    .cover-mobile__heading {
+        font-size: clamp(70px, 19vw, 115px);
+    }
+
+    .cover-mobile__open-button {
+        width: 78%;
+        max-width: 360px;
+        min-height: clamp(70px, 14vw, 95px);
+        margin-top: 3%;
+    }
+}
